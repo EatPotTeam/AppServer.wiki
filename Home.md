@@ -11,8 +11,9 @@ Welcome to the AppServer wiki!
 
 * 使用`GET`，`POST`，`PUT`和`DELETE`四种HTTP动词
 * 使用HTTP标准状态码表达请求结果
-* 使用JSON格式作为数据交换格式
+* 使用JSON格式作为数据交换格式，使用HTTP状态码表达请求是否成功，400为通用错误（或未知/未分类错误）
 * 因为作为一个API服务器，是没有session这一概念的，所以我们的API请求，部分需要用到`HTTPBasicAuth`作为认证需要
+* 所有返回的JSON中，下划线开头的属性表示注释，如`_token`表示对属性`token`的注释。注释不会在真实请求中返回，也不需要处理，仅方便文档阅读。
 
 ## Common Settings
 
@@ -44,7 +45,8 @@ Welcome to the AppServer wiki!
 
   ````json
   {
-    "token": "TNDON343DNFoFD" #这里不止这么长好像
+    "token": "TNDON343DNFoFD",
+    "_token": "这里不止这么长好像"
   }
   ````
 
@@ -69,7 +71,7 @@ Welcome to the AppServer wiki!
 
 * Response:
 
-  如果没有请求中没有json：
+  如果没有请求中没有json，返回400：
 
   ````json
   {
@@ -77,7 +79,7 @@ Welcome to the AppServer wiki!
   }
   ````
 
-  如果所输入的email已被使用：
+  如果所输入的email已被使用，返回409：
 
   ```json
   {
@@ -117,7 +119,7 @@ Welcome to the AppServer wiki!
   }
   ```
 
-  认证失败
+  认证失败，返回401
 
   ```json
   {
@@ -326,7 +328,7 @@ Welcome to the AppServer wiki!
   }
   ```
 
-  如果订单不存在
+  如果订单不存在，返回404
 
   ```json
   {
