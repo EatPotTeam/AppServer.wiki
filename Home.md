@@ -162,8 +162,7 @@ Welcome to the AppServer wiki!
 * Response:
 
   ```json
-  {
-    "result": [
+  [
       {
         "id": "23232",
         "cinema_name": "华影青宫电影院",
@@ -191,8 +190,7 @@ Welcome to the AppServer wiki!
           }
         ]
       }
-    ]
-  }
+  ]
   ```
 
 > 注：
@@ -288,6 +286,14 @@ Welcome to the AppServer wiki!
 
 * Response:
 
+  如果座位锁座失败，返回400
+
+  ```json
+  {
+    "error": "seat has been lock"
+  }
+  ```
+
   创建成功
 
   ```json
@@ -375,14 +381,12 @@ Welcome to the AppServer wiki!
 - Response:
 
   ```json
-  {
-    "result": [
+  [
       {
         "coupon_id": 2,
         "discount_price": 5
       }
-    ]
-  }
+  ]
   ```
 
 ### 当前用户获取指定价值的优惠券
@@ -460,4 +464,3 @@ Welcome to the AppServer wiki!
 - Method: GET
 - HttpBasicAuth: No NEED
 - Response:
-
